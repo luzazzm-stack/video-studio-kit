@@ -154,7 +154,7 @@ Not copied into this repo. Setup downloads the newest version of each one from i
 | huashu-motion | rhythm rules, click a frame to change it | [alchaincyf/huashu-motion](https://github.com/alchaincyf/huashu-motion) |
 | video-shotcraft | 100+ shot recipes | [vincentwei1021/video-shotcraft](https://github.com/vincentwei1021/video-shotcraft) |
 
-Tools: [earshot](https://github.com/Leonxlnx/earshot) (the agent hears the video), [claude-real-video](https://github.com/HUANGCHIHHUNGLeo/claude-real-video) (it watches a reference), Kokoro and Qwen3-TTS (offline voices), Whisper (offline transcript), Blender, ffmpeg. Licences: [NOTICE.md](NOTICE.md). Thank you to all of them.
+Tools: [earshot](https://github.com/Leonxlnx/earshot) (the agent hears the video), [claude-real-video](https://github.com/HUANGCHIHHUNGLeo/claude-real-video) (it watches a reference), Kokoro and Qwen3-TTS (offline voices), Whisper (offline transcript), Blender, ffmpeg. Fetched only when a video needs them: [Sculta](https://github.com/wrong-nebula/sculta) (exact 3D models from text) and [Polyfork](https://github.com/lucas-martinic/polyfork-catalog) (about 5,000 free low-poly props). Licences: [NOTICE.md](NOTICE.md). Thank you to all of them.
 
 ### What we added
 

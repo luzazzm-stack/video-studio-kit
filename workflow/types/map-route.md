@@ -22,6 +22,7 @@ A video whose main picture is a place: a route drawing across real terrain, an a
 
 ## Data and technique
 - Terrain: free elevation tiles (AWS Terrarium DEM, zoom 12–13) read in Three.js; routes from an open routing service (OpenStreetMap-based) or the user's GPX. Satellite imagery has licence limits: avoid it unless the licence is clear; credit "OpenStreetMap contributors" and the tile source where required.
+- Fake drone flight over a real place: Google Earth Studio (website, Google login). **Never for an ad, a promo or client work:** Google gives no licence for business use, and its credit line must stay visible. For those, use the terrain tiles above.
 - Ready blocks first: `npx hyperframes catalog globe` and `skills/hyperframes-registry/SKILL.md` (map overlays, globes); basemap baking script `skills/hyperframes/scripts/bake-basemap.mjs`; `skills/hyperframes/references/film.md` (a real place or map); Remotion maps `skills/remotion-best-practices/remotion-maps/REFERENCE.md` (for over 60 s).
 - Counters in tabular figures; one number at a time (`skills/hyperframes/references/types/data.md`).
 - Camera moves follow `skills/motion-doctrine/SKILL.md`; SFX on line start, each pin, the arrival (`skills/sound-effects/SKILL.md`).

@@ -20,5 +20,7 @@ Nothing from other people is bundled here.
 | earshot, crv | github.com/Leonxlnx/earshot, github.com/HUANGCHIHHUNGLeo/claude-real-video | MIT |
 | Kokoro voice model | github.com/thewh1teagle/kokoro-onnx | Apache-2.0 |
 | Qwen3-TTS voice model (only when `tts_voice.py` is used) | huggingface.co/Qwen | Apache-2.0 |
+| Sculta (only when a video needs it) | github.com/wrong-nebula/sculta | MIT |
+| Polyfork models (only when a video needs them) | polyfork.dev | free in videos without a credit; passing the model files on needs one (CC BY 4.0) |
 | Node, ffmpeg, Python, uv, Git, Chrome, edge-tts, playwright-core, Blender (optional) | their official installers | their own |
 | Music (per project) | Mixkit | free in videos; the files themselves may not be passed on |

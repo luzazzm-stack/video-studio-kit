@@ -1,7 +1,7 @@
 # One job, one tool
 
 Every tool here runs on **the computer the kit is installed on** (Windows, Mac or Linux). No other machine is needed. Pick the tool from this table. Do not install a second one for the same job; replace a row only when a test shows that the new one is better.
-Last review: 28 Dec 2026 (about 20 projects looked at, 5 tested).
+Last review: 29 Dec 2026 (about 45 projects looked at, 7 tested).
 
 | Job | Tool | Notes |
 |---|---|---|
@@ -12,9 +12,13 @@ Last review: 28 Dec 2026 (about 20 projects looked at, 5 tested).
 | User clicks the frame to change it | huashu-motion (`om`) | |
 | Talking cartoon or anime character | **`skills/2d-animation`** | Drawings from an image tool (Google Flow, see `reference/generators.md`), code moves them, lip sync. Voice: any WAV, so also a favorite voice. Plan 30-45 drawings for 15 s. Stick figures should work the same way (not tested) |
 | Real 3D objects, rooms, camera moves | **Blender**, without its window | `blender -b --factory-startup -P scene.py` (path: `python setup/doctor.py`; install: `python setup/tools.py --blender`). One job at a time. Computer without a strong graphics card: Eevee instead of Cycles, few samples, 720p test first |
+| One exact 3D object, as a model | **Sculta** (`npx -y sculta-3d`) | text to a checked `.glb` in seconds, no graphics card. It makes the model; Blender or three.js films it. Tested: alarm clock, 11 parts, 7 s, opens in Blender |
+| Ready 3D props | **Polyfork** (free, low-poly) | how and rules: `types/3d.md`. Tested: opens in Blender |
 | Shots that must look filmed | **`scripts/gen_video.py`** | every AI video model in one command: installed (ComfyUI), hosted (OpenRouter, Gemini, fal), price first. Then `reference/generators.md` "Direct the shot first" + `skills/ai-video-director`. Websites with free credits: in the browser |
 | Which method for this prompt | `workflow/ROUTER.md` | |
 | Voice | saved voices in `~/.video-studio-kit/voices/` with `scripts/tts_voice.py`; none there: Kokoro (`scripts/tts_kokoro.py`) | `tts_voice.py` = Qwen3-TTS, free, offline, business use allowed; it chooses Apple chip, NVIDIA card or plain processor by itself (processor is slow). A voice = folder with `ref.wav` + `ref.txt`; only made-up voices or people who said yes |
+| Music made for the video | `skills/huashu-motion` (`om sound`), with real instruments | with singing, or a style it can't play: ACE-Step 1.5 (github.com/ACE-Music/ACE-Step-1.5, MIT, from 4 GB graphics memory, or free at acemusic.ai). ACE-Step is not tested by us |
+| Cut a person out of a picture | `scripts/cutout.py` | video with hair, glass or motion blur: Corridor Key 2.0 (github.com/nikopueringer/CorridorKey2.0), NVIDIA RTX 30 or newer. Your videos are yours to sell; the tool itself may not be sold or built into a paid product. Not tested by us |
 | Sound effects: choose and place | `skills/sound-effects` | more real sounds: openverse.org, filter CC0 |
 | Sound: listen and judge | **`earshot`** | `earshot timeline film.mp4`, `earshot critique film.mp4`, `earshot describe x.wav`, `earshot realness x.wav`. Use it as ears, not to make sounds |
 | Split speech, music, noise in a clip | aidemos.meta.com/segment-anything (website) | not tested by us; the clip is uploaded, so ask first |
@@ -46,4 +50,10 @@ geometric-art.com (dither, pixel and geometry effects on photos and video) | fli
 | foley, real-sound (skill) | same job as `sound-effects`; earshot itself is the new part |
 | DaVinci Resolve MCP, capcut-cli | the cut is made in code; cutcli already makes CapCut projects |
 | Caramel-2, VoiceStudio, ElevenLabs copies | voice job is taken; VoiceStudio's default model is not for business use |
+| Forma (3D in Rust) | not found at its source; Sculta does the job |
+| Omnivoice, Open Higgsfield, ChatCut, VEED, Opus | voice, AI video and editing jobs are taken; most are paid websites |
+| Libraries of prompts and "viral" launch videos (theaotp, the 389 Opus videos) | templates; this kit has none on purpose |
+| UniMate, Anymove, Audio2Face-3D, Wan Animate | movement for 3D characters, need a strong NVIDIA card; look again when a job needs a rigged creature |
+| Openjutsu | puts a face into someone else's video |
+| Autodesk Flow Studio, Rodin, CSM, 3DFY, Mask Prompter | paid or old, the same job as a row above |
 | ToonCrafter, Miora, OpenArt Director, Replit Animate, Figma Weave, Spline, Apob, Soundverse | old, paid, in beta, or the same job as a row above |

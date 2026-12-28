@@ -28,7 +28,7 @@ Several takes, or more than about 2 minutes of raw material: use `skills/video-u
 1. **Transcribe and read it.** `npx hyperframes transcribe <file> --json --model small.en` (English; a non-English file needs `--model small --language <code>` or it gets translated) or `python scripts/words.py audio.wav`. Quiet speech can be skipped: re-transcribe gaps as separate short chunks. Remove words inside long silences (hallucinations).
 2. **Paper cut:** mark keep/remove in the transcript. Cut by text with `node skills/media-use/scripts/transcript-cut.mjs --input in.mp4 --transcript words.json --remove ...` (see its `--help`), or cut with plain ffmpeg. Cut where a thought ends, never mid-word.
 3. **Clean the audio:** `ffmpeg -i in.mp4 -af "highpass=f=80,afftdn=nf=-25,loudnorm=I=-14:TP=-1.5" out.mp4` as a start; listen.
-4. **B-roll and cards:** cover every jump cut with B-roll or a punch-in; cards and lower thirds from `skills/hyperframes/references/overlays.md` (portrait positions listed there).
+4. **B-roll and cards:** cover every jump cut with B-roll or a punch-in, and let the sound overlap the cut (the next sentence starts under the old picture, or the old one ends under the new); cards and lower thirds from `skills/hyperframes/references/overlays.md` (portrait positions listed there).
 5. **Captions:** see `workflow/types/captions-subtitles.md`.
 6. **Music** (optional) under the voice, ducked about −8 dB (`python scripts/mix.py ...` or `skills/media-use/references/mixing.md`); the voice stays clearly first.
 

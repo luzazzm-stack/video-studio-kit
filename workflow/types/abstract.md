@@ -20,6 +20,8 @@ One simple rule, repeated and varied, looks designed. Five effects together look
 | Real light on unreal shapes | Blender, short loops |
 | Photos or clips turned into pattern | `npx hyperframes media-treatment`, ffmpeg filters |
 
+Starting points when the user has no idea yet (each is one rule): endless zoom, ink in water, kaleidoscope, aurora, folded paper, ribbons, magnetic dots that follow a point, height lines of a map, stained glass, brush strokes, chalk lines, light through fog.
+
 ## Steps
 1. Three key frames with three different rules, not three colours of one rule. The user picks.
 2. Everything is a function of time: no random without a seed, no "previous frame". Otherwise the render flickers.

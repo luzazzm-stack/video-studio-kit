@@ -35,6 +35,7 @@ Burned-in captions (word-pop or classic), an SRT/VTT file, translated subtitles,
 - Original audio untouched; loudness at −14 LUFS if re-encoded.
 
 ## Rejected / never do
+- Every word jumping, growing and changing colour. It pulls the eye off the video. Default: calm lines that appear and stay; move or colour only the one word that matters. Animated words only when the user wants that style.
 - Trusting the first transcript unread (mispronounced or translated text, invented words over silence).
 - Captions inside the app's button zone or over the speaker's face.
 - Burning in a language the user did not ask for.
