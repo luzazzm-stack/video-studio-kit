@@ -1,0 +1,8 @@
+name: A video it can't make yet
+description: Send the prompt, and a link to an example if you have one
+body:
+  - type: textarea
+    attributes: {label: The prompt}
+    validations: {required: true}
+  - type: input
+    attributes: {label: Link to a similar video}

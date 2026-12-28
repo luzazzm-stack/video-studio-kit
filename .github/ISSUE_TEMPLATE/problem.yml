@@ -1,0 +1,10 @@
+name: Something doesn't work
+description: Tell us what happened
+body:
+  - type: textarea
+    attributes: {label: What did you ask for, and what happened?}
+    validations: {required: true}
+  - type: textarea
+    attributes: {label: Output of "python setup/doctor.py", render: text}
+  - type: input
+    attributes: {label: "Computer (Windows, macOS, Linux) and agent (Claude Code, opencode)"}

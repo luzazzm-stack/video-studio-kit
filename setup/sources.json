@@ -1,0 +1,20 @@
+{
+  "_about": "Other people's skills the kit uses. They are NOT part of the kit: setup/skills.py downloads the newest version of each one from its own repo onto this computer. Add a line here to add a skill.",
+  "skills": [
+    {"repo": "https://github.com/heygen-com/hyperframes", "licence": "Apache-2.0", "folders": {
+      "hyperframes": "skills/hyperframes", "hyperframes-cli": "skills/hyperframes-cli", "hyperframes-registry": "skills/hyperframes-registry",
+      "media-use": "skills/media-use", "slideshow": "skills/slideshow",
+      "motion-doctrine": ".claude/skills/motion-doctrine", "cut-the-curve": ".claude/skills/cut-the-curve", "seam-craft": ".claude/skills/seam-craft"}},
+    {"repo": "https://github.com/remotion-dev/skills", "licence": "see repo; Remotion itself: free for people and companies up to 3, else remotion.dev/license", "folders": {
+      "remotion-best-practices": "skills/remotion-best-practices", "remotion-create": "skills/remotion-create", "remotion-markup": "skills/remotion-markup",
+      "remotion-captions": "skills/remotion-captions", "remotion-render": "skills/remotion-render"}},
+    {"repo": "https://github.com/greensock/gsap-skills", "licence": "MIT", "folders": {"gsap": "skills"}},
+    {"repo": "https://github.com/kajisho5/ffmpeg-skill", "licence": "MIT", "folders": {"ffmpeg-skill": "skills/ffmpeg-skill"}},
+    {"repo": "https://github.com/smixs/visual-skills", "licence": "CC-BY-4.0, credit: Serge Shima", "folders": {"ai-video-director": "video"}},
+    {"repo": "https://github.com/Barty-Bart/motion-graphics", "licence": "MIT; sounds CC0", "folders": {"sound-effects": "skills/sound-effects"}},
+    {"repo": "https://github.com/browser-use/video-use", "licence": "MIT", "folders": {"video-use": "."}, "only": ["SKILL.md", "helpers", "pyproject.toml"]},
+    {"repo": "https://github.com/sanskarprajapati/claude-2D-animation", "licence": "MIT", "folders": {"2d-animation": "skills/2d-animation"}},
+    {"repo": "https://github.com/alchaincyf/huashu-motion", "licence": "MIT", "folders": {"huashu-motion": "skills/huashu-motion"}},
+    {"repo": "https://github.com/vincentwei1021/video-shotcraft", "licence": "Apache-2.0", "folders": {"video-shotcraft": "."}, "only": ["SKILL.md", "references", "demos", "assets/lib"]}
+  ]
+}

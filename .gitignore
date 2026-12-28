@@ -1,0 +1,11 @@
+tools/node_modules/
+tools/package-lock.json
+__pycache__/
+*.pyc
+*.bak*
+.DS_Store
+Thumbs.db
+# never commit keys or personal settings
+keys/
+*.env
+PERSONAL.md
