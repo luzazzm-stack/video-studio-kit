@@ -35,7 +35,6 @@ Something that changes the result is missing: ask it, 3 questions at most. Every
 - Stick figure or whiteboard film, many in one style: `directing-stickman-videos`.
 - Kinetic type or launch film where words lead: `cinetic-studio`.
 - Storybook film drawn only in code: `claude-animation`. One drawing as a talking avatar: `mesh-avatar-studio`.
-- Frames between two drawings (strong NVIDIA card): ToonCrafter. Layers of one anime picture: See-through.
 - An existing CapCut project: `capcut-edit`. A hosted editor with a timeline: ChatCut (account, paid steps need a yes).
 - Dubbing into another language: VoiceStudio. Paper look on a photo: paperanimator.com (account, ask before uploading).
 

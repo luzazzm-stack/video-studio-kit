@@ -26,7 +26,6 @@ Nothing from other people is bundled here.
 | earshot, crv | github.com/Leonxlnx/earshot, github.com/HUANGCHIHHUNGLeo/claude-real-video | MIT |
 | Optional, never installed by default: Claude Animation Base (`python setup/tools.py --animation-base`) | github.com/JohnHeibel/ClaudeAnimationBase | MIT |
 | Optional, run by the user: ChatCut plugin (the editor is ChatCut's own product, with an account and paid plans) | github.com/ChatCut-Inc/agent-plugin | Apache-2.0 |
-| Optional, not run by us: See-through, ToonCrafter | github.com/shitagaki-lab/see-through, github.com/Doubiiu/ToonCrafter | Apache-2.0 (code); model weights have their own terms |
 | Websites, nothing installed: paperanimator.com | paperanimator.com | proprietary, account needed |
 | Kokoro voice model | github.com/thewh1teagle/kokoro-onnx | Apache-2.0 |
 | Qwen3-TTS voice model (only when `tts_voice.py` is used) | huggingface.co/Qwen | Apache-2.0 |
