@@ -25,7 +25,6 @@ Nothing from other people is bundled here.
 | voicestudio (a small skill for the app) | github.com/debpalash/VoiceStudio | AGPL-3.0; each voice model has its own licence, the default OmniVoice weights are non-commercial |
 | earshot, crv | github.com/Leonxlnx/earshot, github.com/HUANGCHIHHUNGLeo/claude-real-video | MIT |
 | Optional, never installed by default: Claude Animation Base (`python setup/tools.py --animation-base`) | github.com/JohnHeibel/ClaudeAnimationBase | MIT |
-| Optional, run by the user: DaVinci Resolve MCP | github.com/samuelgursky/davinci-resolve-mcp | MIT (needs DaVinci Resolve, Studio edition for outside scripts) |
 | Optional, run by the user: ChatCut plugin (the editor is ChatCut's own product, with an account and paid plans) | github.com/ChatCut-Inc/agent-plugin | Apache-2.0 |
 | Optional, not run by us: See-through, ToonCrafter | github.com/shitagaki-lab/see-through, github.com/Doubiiu/ToonCrafter | Apache-2.0 (code); model weights have their own terms |
 | Websites, nothing installed: paperanimator.com | paperanimator.com | proprietary, account needed |
