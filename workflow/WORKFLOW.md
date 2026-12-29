@@ -81,6 +81,8 @@ Offer 3 previews (with the voice if there is one). If the user supplies the trac
 | Over 60 s | **Remotion** (`skills/remotion-create/SKILL.md`, `skills/remotion-markup/SKILL.md`, `skills/remotion-render/SKILL.md`) |
 | Several raw takes with people talking (vlog, trek, interview) | **video-use** (`skills/video-use/SKILL.md`) with `scripts/transcribe_local.py` |
 | A talking cartoon or anime character | **2d-animation** (`skills/2d-animation/SKILL.md`) |
+| A stick figure or whiteboard film, many in one style | `skills/directing-stickman-videos` (limits in `workflow/TOOLS.md`) |
+| Words and ink lead the film (launch, kinetic type) | `skills/cinetic-studio` (limits in `workflow/TOOLS.md`) |
 | Real 3D objects and rooms | **Blender** (`workflow/TOOLS.md`) |
 | Pure footage cuts, speed, captions, overlays, audio | **ffmpeg only** (plain `ffmpeg`; `skills/ffmpeg-skill/SKILL.md` for hints) |
 | Launch / product films where the user wants to **click on the frame to change it** | **huashu-motion** (`om`, `skills/huashu-motion/SKILL.md`): `om new P/om` (blank), build, then `om studio P/om` opens the editor (user clicks a spot and writes the change; titles, numbers, colours become input boxes) and you run `om inbox P/om --wait` → `om look <id>` → change only that spot → `om done <id> --note "…"`. Render: `om render P/om --format mp4` |

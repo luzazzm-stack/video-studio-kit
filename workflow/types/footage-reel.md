@@ -24,6 +24,8 @@ A reel cut mainly from the user's real video clips (phone or camera), usually be
 7. **Sound:** music from the user; real SFX (whoosh on moves, impact on the hit) via `skills/sound-effects/SKILL.md` or `scripts/sfxmix.py`; mix at −14 LUFS.
 8. **Text and end card:** bold sans, inside the safe box (see `workflow/types/ad.md`); keep the end card short.
 
+**Other ways in** (limits: `workflow/TOOLS.md`): an existing CapCut project: `skills/capcut-edit`; a finish in DaVinci Resolve: DaVinci Resolve MCP (Studio edition); a visual AI editor: ChatCut (account, ask before uploading).
+
 ## Engine
 ffmpeg-only for pure cuts and grade (plain `ffmpeg`; `skills/ffmpeg-skill/SKILL.md` lists request-to-operation hints). HyperFrames (`skills/hyperframes/SKILL.md`) when text, graphics or transitions are layered on the footage. One render at a time on a weak laptop.
 

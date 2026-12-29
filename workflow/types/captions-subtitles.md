@@ -23,6 +23,8 @@ Burned-in captions (word-pop or classic), an SRT/VTT file, translated subtitles,
    - Toggleable: mux the SRT as a subtitle stream (`-c:s mov_text`) and also deliver the `.srt`.
 5. **Check:** frames at 6–8 caption times (`python scripts/sheet.py video out.mp4 sheet.jpg --fps 1`), read them against the audio; `python scripts/qa.py out.mp4`.
 
+**Other ways in** (limits: `workflow/TOOLS.md`): a CapCut project that already exists: `skills/capcut-edit` (`npx -y capcut-cli`, close the project first, give `--drafts` a folder you chose). Subtitles translated or dubbed into another language: VoiceStudio (pick an Apache-2.0 voice model for business). A timeline editor with captions in the browser: ChatCut (account; the Web version uploads the footage, ask first).
+
 ## Readability numbers
 - Reading speed: at most 20 characters per second for dialogue; real reading is about 3–4 words a second, so do not follow "5–10 words per second" advice. At most 2 lines, 7 s per caption, a gap of at least 2 frames between captions.
 - Size at 1080×1920: bold sans-serif, at least 64 px (64–80 body, 100–140 for one-word hits), white with a 6–8 px dark outline or backing.

@@ -15,6 +15,14 @@
     {"repo": "https://github.com/browser-use/video-use", "licence": "MIT", "folders": {"video-use": "."}, "only": ["SKILL.md", "helpers", "pyproject.toml"]},
     {"repo": "https://github.com/sanskarprajapati/claude-2D-animation", "licence": "MIT", "folders": {"2d-animation": "skills/2d-animation"}},
     {"repo": "https://github.com/alchaincyf/huashu-motion", "licence": "MIT", "folders": {"huashu-motion": "skills/huashu-motion"}},
-    {"repo": "https://github.com/vincentwei1021/video-shotcraft", "licence": "Apache-2.0", "folders": {"video-shotcraft": "."}, "only": ["SKILL.md", "references", "demos", "assets/lib"]}
+    {"repo": "https://github.com/vincentwei1021/video-shotcraft", "licence": "Apache-2.0", "folders": {"video-shotcraft": "."}, "only": ["SKILL.md", "references", "demos", "assets/lib"]},
+    {"repo": "https://github.com/Leonxlnx/cinetic", "licence": "MIT", "folders": {"cinetic-studio": "skills/cinetic-studio"}},
+    {"repo": "https://github.com/renezander030/capcut-cli", "licence": "MIT; the capcut command itself is installed apart (npx -y capcut-cli)", "folders": {"capcut-edit": "skills/capcut-edit"}},
+    {"repo": "https://github.com/buildwithhanif/claude-animation-skill", "licence": "MIT", "folders": {"claude-animation": "plugins/claude-animation/skills/claude-animation"}},
+    {"repo": "https://github.com/shinshin86/mesh-avatar-studio", "licence": "MIT; the avatar studio itself is fetched by the skill when used", "folders": {"mesh-avatar-studio": "skills/create-avatar"}},
+    {"repo": "https://github.com/doorlessai/stickman-video-director", "licence": "MIT; its bundled sounds and music have own licences and are NOT downloaded", "folders": {"directing-stickman-videos": "skills/directing-stickman-videos"},
+     "skip": ["skills/directing-stickman-videos/assets/b-audio-library", "skills/directing-stickman-videos/assets/b4", "skills/directing-stickman-videos/assets/b5", "skills/directing-stickman-videos/assets/b6",
+              "skills/directing-stickman-videos/assets/b8", "skills/directing-stickman-videos/assets/b10", "skills/directing-stickman-videos/assets/thumbnail-templates"]},
+    {"repo": "https://github.com/debpalash/VoiceStudio", "licence": "AGPL-3.0 for the app and this skill; each voice model has its own licence", "folders": {"voicestudio": "skills/voicestudio"}}
   ]
 }

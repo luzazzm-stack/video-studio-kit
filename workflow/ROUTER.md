@@ -31,6 +31,14 @@ Something that changes the result is missing: ask it, 3 questions at most. Every
 | "Like this video" | measure it, rebuild it | `types/replica.md` |
 | Nothing fits | combine | `types/custom.md` |
 
+**Other ways in, only when the prompt fits** (details and limits: "Alternatives" in `workflow/TOOLS.md`):
+- Stick figure or whiteboard film, many in one style: `directing-stickman-videos`.
+- Kinetic type or launch film where words lead: `cinetic-studio`.
+- Storybook film drawn only in code: `claude-animation`. One drawing as a talking avatar: `mesh-avatar-studio`.
+- Frames between two drawings (strong NVIDIA card): ToonCrafter. Layers of one anime picture: See-through.
+- An existing CapCut project: `capcut-edit`. A Resolve finish: DaVinci Resolve MCP. A hosted editor with a timeline: ChatCut (account, paid steps need a yes).
+- Dubbing into another language: VoiceStudio. Paper look on a photo: paperanimator.com (account, ask before uploading).
+
 **Mixing is normal.** One film can have an AI shot, a 3D object, a map and a chart. Make each part with its own method as a clip (same size, same frame rate, same colours), then join and mix once. Decide the join before building: match shape, colour or movement across the cut.
 
 **Two methods could do it:** take the one that shows the idea best with the least risk, in this order: the user's own material → code → Blender → AI video. AI video is last because it costs money or credits and can't be corrected exactly.

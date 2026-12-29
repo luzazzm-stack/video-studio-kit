@@ -37,6 +37,8 @@ A 20–45 s vertical (or landscape) video that sells a website, app or product b
 - Build: start blank with `npx hyperframes init`; read `skills/hyperframes/SKILL.md`, `skills/hyperframes/references/types/launch.md`, `skills/motion-doctrine/SKILL.md`, `skills/cut-the-curve/SKILL.md`; ready blocks in `skills/hyperframes-registry/SKILL.md`.
 - Taste variants: render one key frame in 4–5 fonts/palettes on one sheet (or apply 5 CSS override blocks and snapshot the same 5 timestamps) and let the user pick by number.
 
+**Other way in:** `skills/cinetic-studio` (Cinetic) when words and ink should lead the film, with its own sound plan and review steps. HyperFrames stays the engine for ordinary promos (`workflow/TOOLS.md`).
+
 ## Quality bar
 - Every number on screen comes from the product's own page (keep the URL). Derived values (a 10% deposit) are shown to the user. Example chats must still match the site's facts.
 - Photos sharp (at least 1080 px, no upscaling beyond about 1.2×); crops at 1:1 pixel scale; pull frames from the product's own hero video if photos are small.

@@ -139,7 +139,7 @@ python scripts/gen_video.py shot.mp4 "..." --model google/veo-3.1-lite --image f
 
 ### Skills it brings
 
-Not copied into this repo. Setup downloads the newest version of each one from its author, 21 skills in all.
+Not copied into this repo. Setup downloads the newest version of each one from its author, 27 skills in all.
 
 | Skill | Job | From |
 |---|---|---|
@@ -153,8 +153,14 @@ Not copied into this repo. Setup downloads the newest version of each one from i
 | ffmpeg-skill | common edits in one command | [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) |
 | huashu-motion | rhythm rules, click a frame to change it | [alchaincyf/huashu-motion](https://github.com/alchaincyf/huashu-motion) |
 | video-shotcraft | 100+ shot recipes | [vincentwei1021/video-shotcraft](https://github.com/vincentwei1021/video-shotcraft) |
+| cinetic-studio | launch films and kinetic type | [Leonxlnx/cinetic](https://github.com/Leonxlnx/cinetic) |
+| capcut-edit | change an existing CapCut project by command | [renezander030/capcut-cli](https://github.com/renezander030/capcut-cli) |
+| claude-animation | storybook films drawn fully in code | [buildwithhanif/claude-animation-skill](https://github.com/buildwithhanif/claude-animation-skill) |
+| mesh-avatar-studio | one drawing as a blinking, talking avatar | [shinshin86/mesh-avatar-studio](https://github.com/shinshin86/mesh-avatar-studio) |
+| directing-stickman-videos | stick figure and whiteboard films | [doorlessai/stickman-video-director](https://github.com/doorlessai/stickman-video-director) |
+| voicestudio | dubbing and dictation app (own models, check licences) | [debpalash/VoiceStudio](https://github.com/debpalash/VoiceStudio) |
 
-Tools: [earshot](https://github.com/Leonxlnx/earshot) (the agent hears the video), [claude-real-video](https://github.com/HUANGCHIHHUNGLeo/claude-real-video) (it watches a reference), Kokoro and Qwen3-TTS (offline voices), Whisper (offline transcript), Blender, ffmpeg. Fetched only when a video needs them: [Sculta](https://github.com/wrong-nebula/sculta) (exact 3D models from text) and [Polyfork](https://github.com/lucas-martinic/polyfork-catalog) (about 5,000 free low-poly props). Licences: [NOTICE.md](NOTICE.md). Thank you to all of them.
+Tools: [earshot](https://github.com/Leonxlnx/earshot) (the agent hears the video), [claude-real-video](https://github.com/HUANGCHIHHUNGLeo/claude-real-video) (it watches a reference), Kokoro and Qwen3-TTS (offline voices), Whisper (offline transcript), Blender, ffmpeg. Fetched only when a video needs them: [Sculta](https://github.com/wrong-nebula/sculta) (exact 3D models from text) and [Polyfork](https://github.com/lucas-martinic/polyfork-catalog) (about 5,000 free low-poly props). Optional, never installed by default (each with its limits in [workflow/TOOLS.md](workflow/TOOLS.md)): DaVinci Resolve MCP, ChatCut, Claude Animation Base, See-through, ToonCrafter and the website paperanimator.com. Licences: [NOTICE.md](NOTICE.md). Thank you to all of them.
 
 ### What we added
 
@@ -189,6 +195,7 @@ As of 29 December 2026.
 | **A weak laptop** (4 cores, 8 GB, no graphics card) | everything except local AI video. A simple 3 s graphics clip takes about 1 min, 30 s of real scenes 15 to 20 min, one small 3D frame 3 to 13 s |
 | **Mac mini (Apple chip, 16 GB)** | the graphics clips on this page rendered in 4 to 5 s each, the 3D one in about 4 s per frame |
 | **Installed AI video** | ComfyUI with LTX 2B on the same Mac mini: 4 s at 768x448 in 54 to 64 s, from text and from a picture. The bigger models (Wan, HunyuanVideo, MiniMax) come from the Framely catalog and were not run by us |
+| **12 tools added 29 Dec** | run by us: Cinetic, capcut-cli (made a draft and a preview, not opened in CapCut), claude-animation, Claude Animation Base, the Mesh Avatar Studio sample (19 poses). Only partly: Stickman Video Director (its own sample fails its own check). Not run: ChatCut, DaVinci Resolve MCP (setup check only), PaperAnimator, See-through, ToonCrafter, VoiceStudio. Details: [workflow/TOOLS.md](workflow/TOOLS.md) |
 | **Hosted AI video** | model list and prices are live. The calls follow the official docs and passed against a test server; no paid clip was made |
 
 Found a kind of video it can't make? [Send the prompt](https://github.com/luzazzm-stack/video-studio-kit/issues/new/choose).

@@ -326,6 +326,8 @@ def check_extra_tools():
     for cmd, what in (("crv", "watch reference videos"), ("earshot", "listen to sound")):
         path = shutil.which(cmd)
         add("%s (%s)" % (cmd, what), False, bool(path), path or "not found", "python setup/tools.py")
+    ca = HOME / ".video-studio-kit" / "skills" / "claude-animation"
+    if (ca / "SKILL.md").exists(): add("claude-animation library (storybook animation in code)", False, (ca / "node_modules").exists(), "installed" if (ca / "node_modules").exists() else "not installed (only for that skill)", "python setup/tools.py --animation")
     b = find_blender()
     add("Blender (real 3D)", False, bool(b), b or "not found (only for 3D scenes)", "python setup/tools.py --blender")
     rc, out = run(["ffmpeg", "-hide_banner", "-filters"])

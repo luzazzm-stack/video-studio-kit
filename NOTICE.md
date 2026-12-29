@@ -17,7 +17,18 @@ Nothing from other people is bundled here.
 | 2d-animation | github.com/sanskarprajapati/claude-2D-animation | MIT |
 | huashu-motion | github.com/alchaincyf/huashu-motion | MIT |
 | video-shotcraft | github.com/vincentwei1021/video-shotcraft | Apache-2.0 |
+| cinetic-studio | github.com/Leonxlnx/cinetic | MIT |
+| capcut-edit (the `capcut` command comes from npm: `npx -y capcut-cli`) | github.com/renezander030/capcut-cli | MIT |
+| claude-animation | github.com/buildwithhanif/claude-animation-skill | MIT |
+| mesh-avatar-studio (the skill only; it fetches the studio itself when used) | github.com/shinshin86/mesh-avatar-studio | MIT |
+| directing-stickman-videos (without its 700 MB of bundled sounds, music and art for five styles) | github.com/doorlessai/stickman-video-director | MIT; the sounds and music it bundles have their own licences |
+| voicestudio (a small skill for the app) | github.com/debpalash/VoiceStudio | AGPL-3.0; each voice model has its own licence, the default OmniVoice weights are non-commercial |
 | earshot, crv | github.com/Leonxlnx/earshot, github.com/HUANGCHIHHUNGLeo/claude-real-video | MIT |
+| Optional, never installed by default: Claude Animation Base (`python setup/tools.py --animation-base`) | github.com/JohnHeibel/ClaudeAnimationBase | MIT |
+| Optional, run by the user: DaVinci Resolve MCP | github.com/samuelgursky/davinci-resolve-mcp | MIT (needs DaVinci Resolve, Studio edition for outside scripts) |
+| Optional, run by the user: ChatCut plugin (the editor is ChatCut's own product, with an account and paid plans) | github.com/ChatCut-Inc/agent-plugin | Apache-2.0 |
+| Optional, not run by us: See-through, ToonCrafter | github.com/shitagaki-lab/see-through, github.com/Doubiiu/ToonCrafter | Apache-2.0 (code); model weights have their own terms |
+| Websites, nothing installed: paperanimator.com | paperanimator.com | proprietary, account needed |
 | Kokoro voice model | github.com/thewh1teagle/kokoro-onnx | Apache-2.0 |
 | Qwen3-TTS voice model (only when `tts_voice.py` is used) | huggingface.co/Qwen | Apache-2.0 |
 | Sculta (only when a video needs it) | github.com/wrong-nebula/sculta | MIT |

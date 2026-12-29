@@ -52,7 +52,19 @@ def fix_gsap(d):  # GreenSock ships several small skills; the kit uses them as o
     (d / "SKILL.md").write_text("---\nname: gsap\ndescription: Official GSAP skill - core tweens, timelines, plugins, utils and performance in one file. Use for any GSAP animation, timeline, plugin or easing.\nlicense: MIT\n---\n\n" + "\n\n".join(parts) + "\n", encoding="utf-8", newline="\n")
     return True
 
-FIX = {"video-use": fix_video_use, "gsap": fix_gsap, "ai-video-director": lambda d: swap(d / "SKILL.md", "\nname: video\n", "\nname: ai-video-director\n")}
+def fix_claude_animation(d):  # its scripts import the library with a plain Windows path (C:\...), which Node refuses; make it a file URL
+    ok = False
+    for f in [*(d / "templates").glob("*.mjs"), *(d / "scripts").glob("*.mjs")]:
+        t = f.read_text(encoding="utf-8")
+        if "pathToFileURL" in t: ok = True; continue
+        n = re.sub(r'await import\(path\.join\(LIB, ("[^"]+")\)\)', r'await import(pathToFileURL(path.join(LIB, \1)).href)', t)
+        if n == t: continue
+        n = n.replace('import { fileURLToPath } from "node:url";', 'import { fileURLToPath, pathToFileURL } from "node:url";') if 'import { fileURLToPath } from "node:url";' in n else 'import { pathToFileURL } from "node:url";\n' + n
+        f.write_text(n, encoding="utf-8", newline="\n"); ok = True
+    return ok
+
+FIX = {"video-use": fix_video_use, "gsap": fix_gsap, "claude-animation": fix_claude_animation, "ai-video-director": lambda d: swap(d / "SKILL.md", "\nname: video\n", "\nname: ai-video-director\n"),
+       "mesh-avatar-studio": lambda d: swap(d / "SKILL.md", "\nname: create-avatar\n", "\nname: mesh-avatar-studio\n")}  # "create-avatar" is too general a name
 
 def fetch(src, state):
     out, names = [], []
@@ -69,6 +81,7 @@ def fetch(src, state):
         tmp = Path(tempfile.mkdtemp(prefix=".new-", dir=ROOT)); repo = tmp / "repo"
         git("clone", "-q", "--depth", "1", "--filter=blob:none", "--no-checkout", src["repo"], str(repo))
         only = src.get("only"); want = [f"/{x}" for x in only] if only else [f"/{src['folders'][n]}/" for n in need]
+        want += [f"!/{x}" for x in src.get("skip", [])]  # "skip": big folders of the author that the kit leaves out
         git("sparse-checkout", "set", "--no-cone", *want, "/LICENSE*", cwd=repo); git("checkout", "-q", cwd=repo)
         head, date = git("log", "-1", "--format=%H %cs", cwd=repo).split()
         for n in need:

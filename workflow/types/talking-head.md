@@ -32,6 +32,8 @@ Several takes, or more than about 2 minutes of raw material: use `skills/video-u
 5. **Captions:** see `workflow/types/captions-subtitles.md`.
 6. **Music** (optional) under the voice, ducked about −8 dB (`python scripts/mix.py ...` or `skills/media-use/references/mixing.md`); the voice stays clearly first.
 
+**Other ways in** (limits: `workflow/TOOLS.md`): the same cut inside a visual timeline: ChatCut (its own account; it cleans silences and fillers; the Web version uploads the footage, so ask first and say if a paid step comes). A project the user already has in CapCut: `skills/capcut-edit`. A voice dubbed into another language: VoiceStudio.
+
 ## Engine
 ffmpeg for cut, captions and overlays on a single clip. HyperFrames for animated cards and B-roll layers. Remotion for over 60 s.
 Many graphics offset in one ffmpeg pass can freeze at 0% CPU. Working recipe: pass 1 video only, pad each graphic with `tpad=start_duration=X:color=black@0.0` (format `yuva444p`) instead of `-itsoffset`, chain the overlays with `eof_action=pass`, add `-nostdin`; pass 2 muxes the audio with `-c:v copy` and an `afade`. If the ffmpeg build has no `subtitles` filter (no libass), render the captions as a transparent qtrle `.mov` (`color=black@0` + `subtitles=...:alpha=1`) on a machine that has it, then overlay that. On Git Bash set `MSYS_NO_PATHCONV=1`.

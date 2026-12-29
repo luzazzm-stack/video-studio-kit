@@ -3,8 +3,8 @@
 Ideas, fixes and new playbooks are welcome.
 
 **The four rules of this kit**
-1. **One job, one tool.** A second tool for the same job goes in only when a test shows it is better; then the old one goes out. See `workflow/TOOLS.md`.
-2. **No templates.** The kit holds ways to work, not looks to copy.
+1. **One job, one tool.** A second tool for the same job goes in only when a test shows it is better; then the old one goes out. See `workflow/TOOLS.md`. Exception: a tool the user asks for goes into its "Alternatives" table, named with a clear "pick it when" and honest limits; the main tool for the job does not change.
+2. **No templates.** The kit holds ways to work, not looks to copy. A few downloaded skills bring their own ready styles; the kit uses them as the author's choice, never to copy a past film.
 3. **Nothing borrowed inside.** Other people's skills are a line in `setup/sources.json`; setup downloads them from their author.
 4. **Say what you tested.** Write "not tested" when it isn't.
 

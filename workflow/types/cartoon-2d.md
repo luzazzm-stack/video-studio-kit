@@ -9,6 +9,11 @@ Paths are relative to `KIT`. Universal pipeline: `workflow/WORKFLOW.md`.
 | **Paper cut-out or flat world** (hills, sea, city, objects, simple animals) | SVG layers in HyperFrames, all code, free |
 | **Line drawing that draws itself**, whiteboard, diagrams | SVG paths in HyperFrames (`stroke-dashoffset`), free |
 | Painterly or full anime motion | AI video from one approved drawing (`workflow/reference/generators.md`) |
+| **Stick figure or whiteboard film**, many in one style | `skills/directing-stickman-videos`: it has ready styles, so pick a look and make an original film (not a copy). Limits: `workflow/TOOLS.md` |
+| **Storybook drawn fully in code** (no image tool) | `skills/claude-animation`; a painted look with one mascot: Claude Animation Base. Both look simpler than an artist's drawing |
+| **One drawing that blinks and talks** as a reusable avatar | `skills/mesh-avatar-studio` |
+| Frames between two drawings; layers of one anime picture | ToonCrafter; See-through. Both need a strong NVIDIA card, not tested by us |
+| A quick paper cut-out on a photo | paperanimator.com in the browser (account; ask before uploading) |
 
 ## Intake (ask, short)
 - Who is the character, what do they want in this clip, what goes wrong? One small story is enough for 15 s.
