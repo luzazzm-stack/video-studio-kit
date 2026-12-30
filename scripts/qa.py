@@ -57,8 +57,9 @@ else:
     say("first frame", bool(mean[0] >= 12 and std[0] >= 4), f"brightness {mean[0]:.0f} of 255" + ("" if mean[0] >= 12 and std[0] >= 4 else ": the first picture is black or empty"))
     dark = next((n - x for x, y in spans(mean < 10) if y == n - 1), 0); still = next((n - x for x, y in spans(most <= 3) if y == n - 1), 0)
     say("ending", dark / fps <= .5 and still / fps <= 3, f"black for {dark / fps:.1f} s, still for {still / fps:.1f} s at the end")
-    odd = np.array([0 < i < n - 1 and d1[i] > 6 and d1[i + 1] > 6 and d2[i + 1] < .3 * min(d1[i], d1[i + 1]) for i in range(n)]); one = [T(x) for x, y in spans(odd) if y - x < 2]; shake = [T(x) for x, y in spans(odd) if y - x >= 2]
-    say("one-frame pops", False if one else "look" if shake else True, "none" if not one and not shake else (f"a single wrong frame at {ts(one)} s. " if one else "") + (f"the picture jumps back and forth from {ts(shake)} s: a wanted shake?" if shake else ""))
+    odd = np.array([0 < i < n - 1 and d1[i] > 6 and d1[i + 1] > 6 and d2[i + 1] < .3 * min(d1[i], d1[i + 1]) for i in range(n)]); wild = lambda x, y: np.median(np.concatenate([d1[max(1, x - 6):max(1, x - 1)], d1[y + 3:y + 8], [0]])) > 3   # everything around it moves hard too: ringing, shaking, a fight
+    one = [T(x) for x, y in spans(odd) if y - x < 2 and not wild(x, y)]; shake = [T(x) for x, y in spans(odd) if y - x >= 2 or wild(x, y)]
+    say("one-frame pops", False if one else "look" if shake else True, "none" if not one and not shake else (f"a single wrong frame at {ts(one)} s. " if one else "") + (f"the picture jumps back and forth at {ts(shake)} s: a wanted shake?" if shake else ""))
     fr = [(x, y) for x, y in spans(most <= 3) if (y - x + 1) / fps >= 1 and y != n - 1]; lng = [s for s in fr if (s[1] - s[0] + 1) / fps >= 4]
     say("frozen picture", False if lng else "look" if fr else True, "never still for 1 s or more" if not fr else "nothing at all moves at " + "; ".join(f"{T(x):.1f}-{T(y + 1):.1f} s" for x, y in fr[:8]) + ". A held card or face can be right: is it on purpose?")
     turn, last = [], 0   # big light/dark changes over a quarter of the picture that go up, down, up...
