@@ -19,7 +19,10 @@ def _wav(p):
 class Mix:
     def __init__(self, music, start=0.0, dur=None, music_gain=.55):
         m = _load(_wav(music)); m = m[int(start * SR):]; m = m[: int(dur * SR)] if dur else m
-        f = int(.03 * SR); m[:f] *= np.linspace(0, 1, f)[:, None]; o = int(1.2 * SR); m[-o:] *= np.linspace(1, 0, o)[:, None]
+        if not len(m): raise SystemExit(f"the music has nothing left after start={start} s")
+        f = int(.03 * SR); f = min(f, len(m)); m[:f] *= np.linspace(0, 1, f)[:, None]; o = min(int(1.2 * SR), len(m)); m[-o:] *= np.linspace(1, 0, o)[:, None]
+        if dur and len(m) < int(dur * SR):   # the video decides the length, not the music
+            print(f"WARNING: the music ends at {len(m) / SR:.1f} s of {dur:.1f} s, the rest has no music (start earlier in the track, or take a longer one)"); m = np.vstack([m, np.zeros((int(dur * SR) - len(m), 2))])
         self.mus, self.N, self.fx, self.hits, self.mg = m.copy(), len(m), np.zeros((len(m), 2)), [], music_gain
     T = staticmethod(lambda s: np.arange(int(SR * s)) / SR)
     st = staticmethod(lambda a: np.repeat(a[:, None], 2, 1))
@@ -31,9 +34,9 @@ class Mix:
         return self.st(ss.lfilter(b, a, n) * np.sin(np.pi * t / d) ** 2 * .35)
     def put(self, x, t, gain=1.0, pan=0.0, hit=False, peak_on=False):
         x = _load(_wav(x)) if isinstance(x, str) else x
+        if hit: self.hits.append(t)   # the music dips where the hit is heard
         if peak_on: t -= int(np.argmax(np.abs(x).max(1))) / SR
         i = int(t * SR)
-        if hit: self.hits.append(t)
         if i < 0: x, i = x[-i:], 0
         if i >= self.N: return
         x = x[: self.N - i] * gain; self.fx[i:i + len(x), 0] += x[:, 0] * min(1, 1 - pan); self.fx[i:i + len(x), 1] += x[:, 1] * min(1, 1 + pan)

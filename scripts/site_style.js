@@ -4,10 +4,11 @@
 // (by amount of text), CSS custom properties that hold colours, and the logo <img>/<svg> sources.
 const path = require('path'), fs = require('fs');
 const { chromium } = require(path.join(path.resolve(__dirname, '..'), 'tools', 'node_modules', 'playwright-core'));
-const CHROME = require('./find_chrome.js')();
+const CHROME = require('./find_chrome.js')(), open = require('./open_page.js');
+if (!process.argv[2]) { console.log('usage: node site_style.js <url>'); process.exit(1); }
 (async () => {
   const b = await chromium.launch({ executablePath: CHROME, headless: true }); const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
-  await p.goto(process.argv[2], { waitUntil: 'networkidle', timeout: 60000 }).catch(() => {});
+  try { await open(p, process.argv[2]); } catch (e) { console.error(`FAILED ${process.argv[2]}: ${e.message.split('\n')[0]}`); await b.close(); process.exit(1); }
   const r = await p.evaluate(() => {
     const cnt = {}, fonts = {};
     for (const el of document.querySelectorAll('body *')) {

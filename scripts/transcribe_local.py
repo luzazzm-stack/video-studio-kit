@@ -1,5 +1,6 @@
 # Free offline word transcripts for skills/video-use (replaces its helpers/transcribe.py, which needs a paid ElevenLabs key and uploads the audio).
-# Usage: python transcribe_local.py <video or folder> [more...] [--edit-dir DIR] [--language en]      -> <edit>/transcripts/<name>.json
+# Usage: python transcribe_local.py <video or folder> [more...] [--edit-dir DIR] [--language en] [--force]      -> <edit>/transcripts/<name>.json
+# A transcript is kept until its sound file changes. Two files with the same name (take1.mov, take1.wav) get take1.mov.json and take1.wav.json.
 # Any computer: uv run -q --python 3.12 --with faster-whisper python transcribe_local.py ...     Apple chip, much faster: --with mlx-whisper instead
 # Whisper drops many "um" and "uh" and can miss quiet words: check cuts with timeline_view.py. One speaker label only (S0).
 import argparse, json, pathlib, re, subprocess
@@ -32,15 +33,16 @@ def trim(s, e, sil):  # move a word's edges out of a pause
     return s, max(e, s + 0.04)
 
 if __name__ == "__main__":
-    a = argparse.ArgumentParser(); a.add_argument("paths", nargs="+"); a.add_argument("--edit-dir"); a.add_argument("--language"); a = a.parse_args()
+    a = argparse.ArgumentParser(); a.add_argument("paths", nargs="+"); a.add_argument("--edit-dir"); a.add_argument("--language"); a.add_argument("--force", action="store_true"); a = a.parse_args()
     files = [f for p in map(pathlib.Path, a.paths) for f in (sorted(x for x in p.iterdir() if x.suffix.lower() in VID) if p.is_dir() else [p])]
+    folder = lambda f: pathlib.Path(a.edit_dir or f.parent / "edit") / "transcripts"; twin = lambda f: any(g != f and g.stem == f.stem and folder(g) == folder(f) for g in files)
     for f in files:
-        out = pathlib.Path(a.edit_dir or f.parent / "edit") / "transcripts" / f"{f.stem}.json"
-        if out.exists():
+        out = folder(f) / f"{f.name if twin(f) else f.stem}.json"
+        if out.exists() and not a.force and out.stat().st_mtime >= f.stat().st_mtime and json.loads(out.read_text(encoding="utf-8")).get("source") in (None, f.name):
             print("cached", out); continue
         out.parent.mkdir(parents=True, exist_ok=True)
         lang, ws = words(f, a.language); sil = silences(f)
         ws = [(t, *trim(float(s), float(e), sil)) for t, s, e in ws]
         W = [{"type": "word", "text": t.strip(), "start": round(float(s), 3), "end": round(float(e), 3), "speaker_id": "speaker_0"} for t, s, e in ws if t.strip()]
-        out.write_text(json.dumps({"language_code": lang, "text": " ".join(w["text"] for w in W), "words": W}, ensure_ascii=False, indent=1), encoding="utf-8")
+        out.write_text(json.dumps({"source": f.name, "language_code": lang, "text": " ".join(w["text"] for w in W), "words": W}, ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"{f.name}: {len(W)} words, {lang} -> {out}")

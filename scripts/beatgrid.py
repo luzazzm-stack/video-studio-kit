@@ -13,7 +13,7 @@ y, sr = librosa.load(wav, sr=22050, mono=True); dur = len(y) / sr
 tempo, beats = librosa.beat.beat_track(y=y, sr=sr, units="time")
 on = librosa.onset.onset_strength(y=y, sr=sr); ot = librosa.times_like(on, sr=sr)
 rms = librosa.feature.rms(y=y)[0]; rt = librosa.times_like(rms, sr=sr)
-energy = [round(float(20 * np.log10(rms[(rt >= x) & (rt < x + .5)].mean() + 1e-9)), 1) for x in np.arange(0, dur, .5)]
+parts = [rms[(rt >= x) & (rt < x + .5)] for x in np.arange(0, dur, .5)]; energy = [round(float(20 * np.log10(q.mean() + 1e-9)), 1) for q in parts if len(q)]   # the last piece can be empty
 # drops = big energy rise after a quieter stretch, snapped to the nearest beat
 drops = []
 for i in range(4, len(energy) - 2):

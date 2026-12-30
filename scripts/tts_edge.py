@@ -1,6 +1,6 @@
 # Voice-over with edge-tts (Microsoft neural voices, free, needs internet). One line per sentence group.
 # Usage: uv run -q --with soundfile --with numpy python tts_edge.py lines.txt OUTDIR [--voice en-GB-RyanNeural] [--rate +8%] [--gaps 0.25,0.3,...]
-#   lines.txt: one VO line per row (blank rows ignored). Writes OUTDIR/vo.wav (24 kHz mono, lines joined with gaps + 2 s tail)
+#   Slower: --rate=-10% (with the = sign).   lines.txt: one VO line per row (blank rows ignored). Writes OUTDIR/vo.wav (24 kHz mono, lines joined with gaps + 2 s tail)
 #   and OUTDIR/vo_segments.json [{line,text,start,end}] which the composition + mix use as the beat sheet.
 # Good male voices: en-GB-RyanNeural (UK, warm), en-US-AndrewNeural (US). Female: en-US-AvaNeural, en-GB-SoniaNeural.
 # List all: edge-tts --list-voices. Spell out URLs the way they should be said ("example travel dot com").
@@ -15,7 +15,8 @@ os.makedirs(os.path.join(a.outdir, "vo_lines"), exist_ok=True)
 SR, out, segs, t = 24000, [], [], 0.0
 for i, s in enumerate(L):
     mp = os.path.join(a.outdir, "vo_lines", f"L{i+1}.mp3"); wv = mp[:-4] + ".wav"
-    subprocess.run([exe, "-v", a.voice, "--rate", a.rate, "-t", s, "--write-media", mp], check=True, capture_output=True)
+    r = subprocess.run([exe, "-v", a.voice, f"--rate={a.rate}", f"--text={s}", "--write-media", mp], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if r.returncode: sys.exit(f"edge-tts failed on line {i+1}: {(r.stderr or r.stdout).strip()[-400:]}")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp, "-ar", str(SR), "-ac", "1", wv], check=True)
     x, _ = sf.read(wv, dtype="float32"); idx = np.where(np.abs(x) > 0.01)[0]
     if len(idx): x = x[max(0, idx[0] - int(.02 * SR)): idx[-1] + int(.08 * SR)]

@@ -5,7 +5,7 @@
 # TikTok search field ~ (300,116), Instagram ~ (320,99) on a 720-wide screen. Suggestions reflect the phone's country.
 import subprocess, sys, time, re, json
 S, FX, FY, OUT, *SEEDS = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), sys.argv[4], *sys.argv[5:]
-def sh(c): return subprocess.run(["adb", "-s", S, "shell", c], capture_output=True, text=True, timeout=30).stdout
+def sh(c): return subprocess.run(["adb", "-s", S, "shell", c], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30).stdout
 def esc(s): return "".join("%s" if c == " " else ("\\" + c if c in "'\"()&;<>|`$*?#[]{}!~" else c) for c in s)
 res = {}
 for seed in SEEDS:
