@@ -1,5 +1,7 @@
 # One job, one tool
 
+A **job** here is one kind of work inside a film (one shot, the voice, the joins), not the whole film. A good film normally uses several rows of this table: choose per shot in `workflow/ROUTER.md`.
+
 Every tool here runs on **the computer the kit is installed on** (Windows, Mac or Linux). No other machine is needed (the websites and ChatCut in the Alternatives table are the exceptions, and are marked). Pick the tool from this table. Do not install a second one for the same job; replace a row only when a test shows that the new one is better.
 Last review: 29 Dec 2026 (about 45 projects looked at, 7 tested; 12 more added the same day, see "Alternatives" below).
 
@@ -15,7 +17,7 @@ Last review: 29 Dec 2026 (about 45 projects looked at, 7 tested; 12 more added t
 | One exact 3D object, as a model | **Sculta** (`npx -y sculta-3d`; formerly called Forma) | text to a checked `.glb` in seconds, no graphics card. It makes the model; Blender or three.js films it. Tested: alarm clock, 11 parts, 7 s, opens in Blender |
 | Ready 3D props | **Polyfork** (free, low-poly) | how and rules: `types/3d.md`. Tested: opens in Blender |
 | Shots that must look filmed | **`scripts/gen_video.py`** | every AI video model in one command: installed (ComfyUI), hosted (OpenRouter, Gemini, fal), price first. Then `reference/generators.md` "Direct the shot first" + `skills/ai-video-director`. Websites with free credits: in the browser |
-| Which method for this prompt | `workflow/ROUTER.md` | |
+| Which tool for which shot | `workflow/ROUTER.md`, `scripts/plan.py` | several tools in one film: `workflow/JOINING.md` |
 | Voice | saved voices in `~/.video-studio-kit/voices/` with `scripts/tts_voice.py`; none there: Kokoro (`scripts/tts_kokoro.py`) | `tts_voice.py` = Qwen3-TTS, free, offline, business use allowed; it chooses Apple chip, NVIDIA card or plain processor by itself (processor is slow). A voice = folder with `ref.wav` + `ref.txt`; only made-up voices or people who said yes. Dub a video into another language, or live dictation: VoiceStudio, see Alternatives |
 | Music made for the video | `skills/huashu-motion` (`om sound`), with real instruments | with singing, or a style it can't play: ACE-Step 1.5 (github.com/ACE-Music/ACE-Step-1.5, MIT, from 4 GB graphics memory, or free at acemusic.ai). ACE-Step is not tested by us |
 | Cut a person out of a picture | `scripts/cutout.py` | video with hair, glass or motion blur: Corridor Key 2.0 (github.com/nikopueringer/CorridorKey2.0), NVIDIA RTX 30 or newer. Your videos are yours to sell; the tool itself may not be sold or built into a paid product. Not tested by us |

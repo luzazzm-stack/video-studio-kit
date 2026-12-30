@@ -5,12 +5,14 @@ Paths: `KIT` = the video-studio-kit folder. `P` = the project folder, e.g. `~/Do
 Python scripts run as `uv run -q --with <deps> python KIT/scripts/<x>.py …` (deps are listed at the top of each script).
 Rule of thumb: after every step that changes what the user will see, **show it and wait for OK**. Steps marked *(optional)* depend on the video type; the type playbook says which.
 
-Pipeline: ask the type → intake → research/assets → script or shot list → voice → music → build → stills OK → test → full render → QA → deliver.
+Pipeline: ask the type → intake → research/assets → script or shot list → a tool for each shot (`PLAN.md`) → voice → music → build → stills OK → test → full render → QA → deliver.
+
+**Come back rule:** long jobs get summarised and the rules get lost. After every summary, at every new step, when a shot changes its tool and when the user complains: read `P/PLAN.md`, then the guide it names (`ROUTER.md` section 6).
 
 ---
 
 ## 1. Know the video type first (always the first message of a video job)
-The prompt already says what the video is: don't show the menu. Go to `workflow/ROUTER.md`, say your choice in one line, ask only what is missing.
+The prompt already says what the video is: don't show the menu. Ask only what is missing (`workflow/ROUTER.md`). The type sets the questions, rhythm and quality rules, **not the tool**: tools are chosen per shot in step 4b.
 It does not: Ask the user what kind of video they want, as a **choice menu**, before anything else. Use the harness's interactive question tool: Claude Code `AskUserQuestion` (options, and the user can type "Other"); opencode its question/ask tool; if neither exists, a numbered list in chat. Let the user pick **one or combine** (for example footage reel + map).
 
 | # | Type | Playbook |
@@ -54,6 +56,17 @@ Craft rules for cuts, sound and framing: `workflow/CRAFT.md`. Use `skills/storyc
 
 **Energy curve first** (from huashu-motion, measured on 21 launch films: `skills/huashu-motion/references/rhythm.md`). Before the beat table, pick the route (continuous / montage / hybrid) and write the energy 0–10 per stretch. It must have: a hook inside 3 s, steps you can name (not a slope), a burst at about 30–60 % of the length (5–8 cuts, about one per beat), the hero moment on the strongest musical point, and a resolve. Optional: a 0.5–1.6 s stop before the hero hit. Boring shapes to reject: flat 3–5 with one hit at the end, a build that peaks in the last 2 s, the same energy in every scene. When the look is not fixed yet, show **3 directions as key frames** (`om still page.html --at 0,2.5`) and let the user pick or combine. Make them different ideas, each with its own main object or metaphor, not one idea in three colours.
 
+## 4b. A tool for each shot (user sees it with the shot list)
+```
+python KIT/scripts/plan.py new P      # writes P/PLAN.md, fill it in
+python KIT/scripts/plan.py check P    # PASS before anything is built
+```
+1. Copy the shots into `PLAN.md` with what the viewer sees, still without tools.
+2. Choose the best tool for each shot, a second choice and the layers (`ROUTER.md` sections 2 and 3).
+3. Open the guide of every row and write in one line what you take from it. A guide nobody opened does not count.
+4. More than one tool: fill in the "Look" part and the joins (`JOINING.md`).
+5. Show the user the shots with their tools and the cost in plain words. Change the row whenever a tool changes.
+
 ## 5. Voice *(optional)*
 ```
 # lines.txt = one voice line per row (spell URLs out: "example travel dot com")
@@ -74,7 +87,8 @@ uv run -q --with numpy --with soundfile --with scipy --with pyloudnorm python KI
 **Original music (optional 4th option):** huashu-motion composes a score and plays it with real piano, strings and drum samples, free and copyright-safe (`om sound` in an om project; see `skills/huashu-motion/references/music.md`). Say it is composed, not a real track, when you offer it.
 Offer 3 previews (with the voice if there is one). If the user supplies the track, use it, and verify its licence for paid use. SFX: `skills/sound-effects/SKILL.md`, `scripts/sfxmix.py`. Target −14 LUFS, peak −1.5 dBFS (state the loudness used if a platform needs −16).
 
-## 7. Build: choose the engine
+## 7. Build: each shot with its own tool
+Take the tool from `PLAN.md`; this table says how to start it. The last program (HyperFrames, Remotion or ffmpeg) only **joins** the shots, it does not have to draw them. Finished shots go in `P/shots/` as `01-name.mp4` (or PNG/ProRes 4444 with see-through background), all in one size, frame rate and colour (bt709).
 | Situation | Engine |
 |---|---|
 | Up to 60 s of designed graphics, UI, text, maps | **HyperFrames** (`skills/hyperframes/SKILL.md`, CLI `skills/hyperframes-cli/SKILL.md`) |
@@ -87,7 +101,7 @@ Offer 3 previews (with the voice if there is one). If the user supplies the trac
 | Pure footage cuts, speed, captions, overlays, audio | **ffmpeg only** (plain `ffmpeg`; `skills/ffmpeg-skill/SKILL.md` for hints) |
 | Launch / product films where the user wants to **click on the frame to change it** | **huashu-motion** (`om`, `skills/huashu-motion/SKILL.md`): `om new P/om` (blank), build, then `om studio P/om` opens the editor (user clicks a spot and writes the change; titles, numbers, colours become input boxes) and you run `om inbox P/om --wait` → `om look <id>` → change only that spot → `om done <id> --note "…"`. Render: `om render P/om --format mp4` |
 | Shots that cannot be filmed or drawn in code | **AI video tools** (`skills/ai-video-director/SKILL.md`, `workflow/reference/generators.md`), then edit with one of the above |
-Mix engines when needed (generated shots + ffmpeg cut + HyperFrames text). One render at a time on a weak laptop.
+Joining them so they look like one film: `workflow/JOINING.md`. One render at a time on a weak laptop.
 
 HyperFrames build notes:
 - Start every project blank with `npx hyperframes init` in `P/hf`: `index.html` (root, sets duration + audio), `compositions/film.html` (all scenes), `assets/`. Set `data-duration` in index.html and `const DUR` in film.html to the same value.
@@ -118,6 +132,7 @@ For a batch (several hooks, several videos): make ONE finished sample, get the O
 Only when the user says go. Put the chosen mix in `assets/mix.wav`, then `npx --yes hyperframes render --quality standard -o ../final.mp4` as a background job with a watcher that wakes you when it ends (never ask the user to say "check"). Timing: 30 s ≈ 16 min on a 4-core laptop; render is CPU-bound, so a stronger machine helps more than a GPU. Render on the machine the user named. Stop on the first failed render, keep stderr, and check the new file's duration before overwriting a delivered file.
 
 ## 11. QA
+`python KIT/scripts/plan.py check P` first (a tool changed on the way?), then every join as 5 frames before and 5 after (`JOINING.md` section 5).
 `uv run -q --with numpy python KIT/scripts/qa.py final.mp4` + `python KIT/scripts/sheet.py video final.mp4 final_sheet.jpg`.
 **Motion QA** (huashu-motion, works on any render): `om qa final.mp4 --sheet 4` lists single-frame pops, every stretch of 1 s or more with no motion, the hard cuts and the motion per second, and tiles the film at 4 frames a second. Fix every pop and every dead stretch after the hook (our rule: something moves every half second); on the sheets, look for neighbouring tiles that are the same picture (dead) and scenes with the same layout (slideshow).
 **Listen** (you cannot hear, this can): `earshot timeline final.mp4` and `earshot critique final.mp4`: check that hits sit on the cuts, the voice is there, nothing sounds wrong; then ask the user to listen once.

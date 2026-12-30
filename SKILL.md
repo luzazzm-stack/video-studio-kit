@@ -5,7 +5,11 @@ description: Makes ANY kind of video from one prompt - 3D, 2D cartoon, anime, pa
 
 # Video Studio Kit
 
-One skill for the whole job, for any video type: ask the type → intake → assets → script → voice/music → build → stills OK → test → render → QA → deliver. The universal steps are in `workflow/WORKFLOW.md`; each video type has its own playbook in `workflow/types/`. Read `workflow/WORKFLOW.md`, `workflow/CRAFT.md` (editing, sound and framing rules) and the chosen playbook at the start of every video job, and pick tools from `workflow/TOOLS.md` (one job, one tool). This file is the map.
+One skill for the whole job, for any video type: ask the type → intake → assets → script and shots → **a tool for each shot** → voice/music → build → stills OK → test → render → QA → deliver. The universal steps are in `workflow/WORKFLOW.md`; each video type has its own playbook in `workflow/types/`. Read `workflow/WORKFLOW.md`, `workflow/CRAFT.md` (editing, sound and framing rules) and the chosen playbook at the start of every video job, and pick tools from `workflow/TOOLS.md`. This file is the map.
+
+**Two rules that decide if the film is good:**
+- **Choose the tool per shot, never per film** (`workflow/ROUTER.md`). "A 3D video" may still need generated, filmed and code-made shots, and layers from several tools inside one shot. How to make them look like one film: `workflow/JOINING.md`.
+- **Keep coming back.** Every job has a `PLAN.md` (`python KIT/scripts/plan.py new P`). Read it again after every chat summary, when a tool changes and when the user complains, then open the guide it names (`workflow/ROUTER.md`, section 6). Having read the kit at the start is not using the kit. Asked "are you using the kit?", answer from `PLAN.md`: which guides were opened, and which were not.
 
 `KIT` below means this skill's own folder (the folder this SKILL.md is in).
 
@@ -27,7 +31,7 @@ API keys are optional (OpenRouter and fal video models, Gemini review/images/Veo
 
 ## 1. Ask the video type first (every job starts here)
 
-Before any research or building, **ask the user what kind of video they want, as a choice menu**. Use the harness's interactive question tool: Claude Code `AskUserQuestion` (list the options; the user can also type "Other"); opencode its question/ask tool; if there is none, post a numbered list in chat. The user may pick **one or combine several** (for example footage reel + map). If the request already describes the video, do not show the menu: use `workflow/ROUTER.md` (any prompt → the right method), say your choice in one line and go on. Note: `AskUserQuestion` shows at most 4 options per question, so either ask two questions (group first: "Promo or ad" / "Footage or music" / "People or explainer" / "3D, 2D, abstract, map, AI, slideshow, replica, captions or my own idea", then the exact type) or post the 16-item numbered menu in chat and let the user reply with numbers or their own idea.
+Before any research or building, **ask the user what kind of video they want, as a choice menu**. Use the harness's interactive question tool: Claude Code `AskUserQuestion` (list the options; the user can also type "Other"); opencode its question/ask tool; if there is none, post a numbered list in chat. The user may pick **one or combine several** (for example footage reel + map). If the request already describes the video, do not show the menu: use `workflow/ROUTER.md`, say the plan in a few lines and go on. The type chooses the questions, the rhythm and the quality rules; it does not choose the tool. Note: `AskUserQuestion` shows at most 4 options per question, so either ask two questions (group first: "Promo or ad" / "Footage or music" / "People or explainer" / "3D, 2D, abstract, map, AI, slideshow, replica, captions or my own idea", then the exact type) or post the 16-item numbered menu in chat and let the user reply with numbers or their own idea.
 
 Menu (use these exact labels):
 1. UI promo (website / app)
@@ -47,7 +51,7 @@ Menu (use these exact labels):
 15. Screen demo / tutorial
 16. Other: describe your own idea
 
-## 2. Pick the playbook
+## 2. Pick the playbook (rhythm and rules; the tools are chosen per shot in `workflow/ROUTER.md`)
 
 | The user wants | Open |
 |---|---|
@@ -68,7 +72,7 @@ Menu (use these exact labels):
 | A screen recording, tutorial or how-to | `workflow/types/screen-demo.md` |
 | Anything else, a new idea, or no type fits | `workflow/types/custom.md` (ask 4–6 questions, map to the nearest playbooks, one-page plan, then run the pipeline) |
 
-**Combine rule:** if the video mixes types, open each playbook, build each part with its own rules, and join the parts. Where two playbooks disagree, the user's words win, then the stricter quality rule. After an approved custom video, offer once to save the method as a new `workflow/types/<name>.md` plus a row in this table.
+**Combine rule:** most films mix. Open the playbook or guide of every tool in `PLAN.md`, build each shot by its own rules, and join them with `workflow/JOINING.md`. Where two playbooks disagree, the user's words win, then the stricter quality rule. After an approved custom video, offer once to save the method as a new `workflow/types/<name>.md` plus a row in this table.
 
 ## 3. Golden rules (each one learned from a rejected video; the playbooks add type-specific ones)
 
@@ -76,7 +80,7 @@ Menu (use these exact labels):
 2. **The user approves every stage:** type → script or shot list → stills/storyboard (side by side with the reference if there is one) → a short test with sound → full render. Show stills before any render, every time. For batches: one finished sample first.
 0. **No templates, ever.** This kit is tools and how to use them, not looks to reuse. Every video gets its own idea, look, layout, type and motion, made from this user's need, subject and style. Do not copy or restyle a past video, a frame preset, a cover design or an `om` template. When the look is open, invent 3-4 clearly different directions, each with its own main object or metaphor, and show them as real key frames for the user to choose. The timing tables in the playbooks are guides for pacing, never a fixed scene list. Only exception: the user asks to match a named video.
 3. **Match the user's references and brand.** Match an earlier video only when the user names it. A new style means a new idea, not new colours on the old one, and never generic AI-slop design (gold serif italics, glow gradients, screenshots pasted in phone frames, slow fades, empty space). Watch references as frame sheets; never rebuild from a text description.
-4. **Use the subject's own look and real media:** its real colours and font (`scripts/site_style.js`) and the user's own photos and footage. Never stock footage or generated clips unless asked. Never pick footage folders yourself; ask.
+4. **Use the subject's own look and real media:** its real colours and font (`scripts/site_style.js`) and the user's own photos and footage. No stock footage unless asked. Never show a generated picture as the user's real product, place, guest or result. Generated shots for things nobody can film (a dream, a character, the past, a mood) are allowed when they are in the plan the user approved. Never pick footage folders yourself; ask.
 5. **Sharp media only:** short side at least 1080 px, no upscaling beyond about 1.2×, no grainy, over-saturated or compressed clips. Inventory the assets before forming the idea.
 6. **Only verified facts** (from the live site, documents or the user), no invented numbers or route data. Show anything derived (e.g. 10% of a price) to the user.
 7. **Fill the frame or use space on purpose:** no accidental empty areas; negative space only when it carries meaning.
@@ -89,12 +93,13 @@ Menu (use these exact labels):
 
 | Step | What | Tools |
 |---|---|---|
-| 1 Choose + intake | any prompt → method (`workflow/ROUTER.md`), or the type menu; then the playbook's questions | `workflow/types/*.md` |
+| 1 Choose + intake | what is the film about, or the type menu; then the playbook's questions | `workflow/types/*.md` |
 | 2 Research / assets | facts, look, screens, footage inventory, references as frame sheets | `site_shots.js`, `site_style.js`, `sheet.py video` |
 | 3 Script / shot list | energy curve (hook ≤3 s, burst, hero on the drop), beat table with timings, user OK; 3 directions as key frames when the look is open | `skills/storycraft`, `skills/huashu-motion/references/rhythm.md`, `om still` |
+| 3b A tool for each shot | `PLAN.md`: tool, reason, second choice, guide, layers, join. Must say PASS before building | `workflow/ROUTER.md`, `workflow/JOINING.md`, `scripts/plan.py` |
 | 4 Voice (optional) | saved voices (`tts_voice.py`), else edge-tts (male: en-GB-RyanNeural) or Kokoro (female: af_heart); word timings + onsets | `tts_edge.py`, `tts_kokoro.py`, `words.py` |
 | 5 Music + sound (optional) | 3 candidates, cut on the track's own bars and ending, previews, SFX; optional composed original | `music_candidates.py`, `beatgrid.py`, `om beats --bars`, `mix.py`, `sfxmix.py`, `om sound` |
-| 6 Build | huashu-motion when the user wants to click the frame to change it (`om studio`); HyperFrames up to 60 s; Remotion over 60 s; Blender for real 3D; ffmpeg-only for footage cuts; `gen_video.py` for AI shots (installed, hosted or browser) | `skills/hyperframes*`, `skills/remotion-*`, `skills/ffmpeg-skill`, `skills/ai-video-director`, `skills/motion-doctrine`, `skills/cut-the-curve`, `skills/gsap` |
+| 6 Build | shot by shot, each with its tool from `PLAN.md`: huashu-motion when the user wants to click the frame to change it (`om studio`); HyperFrames up to 60 s; Remotion over 60 s; Blender for real 3D; ffmpeg-only for footage cuts; `gen_video.py` for AI shots (installed, hosted or browser) | `skills/hyperframes*`, `skills/remotion-*`, `skills/ffmpeg-skill`, `skills/ai-video-director`, `skills/motion-doctrine`, `skills/cut-the-curve`, `skills/gsap` |
 | 7 Stills / storyboard | `npx hyperframes snapshot --at …`; sheet + side-by-side with the reference; user OK | `sheet.py stills/compare` |
 | 8 Test | 5–7 s with real sound (all music previews joined) | `hyperframes render`, ffmpeg concat |
 | 9 Full render | only on the user's go (about 16 min per 30 s on a weak laptop) | `hyperframes render --quality standard` |
@@ -128,6 +133,7 @@ Menu (use these exact labels):
 | `mix.py` (+ `sfxmix.py`) | music ducked under the VO + SFX cues → final −14 LUFS mix |
 | `sheet.py` | stills grid, stills-vs-reference comparison, video frame sheets |
 | `qa.py` | render QA (blank frames, loudness, contact sheet) |
+| `plan.py` | `new`: makes the job's `PLAN.md`; `check`: PASS only when every shot has a tool, a reason, a second choice, an opened guide and a join; `remind`: points back to the plan |
 | `phone/phone.py`, `phone/type_text.py`, `phone/suggest.py` | ADB: find/connect the phone, push media to the gallery, type captions, read app search suggestions |
 | `breakdown.py`, `review.py`, `gen_image.py`, `nv_image.py`, `cutout.py`, `render.py` | Gemini shot breakdown and critique, AI images, background removal, legacy frame renderer with adaptive motion blur |
 

@@ -31,12 +31,12 @@ Read the closest 1–3 playbooks in `workflow/types/` and take the parts that fi
 | a drawn character or a paper world | `workflow/types/cartoon-2d.md` |
 | a feeling, a background, a pattern | `workflow/types/abstract.md` |
 | a screen that teaches something | `workflow/types/screen-demo.md` |
-Then pick the craft skills: story and QA `skills/storycraft/SKILL.md`; engine `skills/hyperframes/SKILL.md` (up to 60 s) or `skills/remotion-create/SKILL.md` (over 60 s); media `skills/media-use/SKILL.md`; sound `skills/sound-effects/SKILL.md`; motion `skills/motion-doctrine/SKILL.md`; ready visuals `skills/hyperframes-registry/SKILL.md`; AI shots `skills/ai-video-director/SKILL.md`. If a combined video has several parts (for example a footage reel with a map segment), build each part with its own playbook, then join them with ffmpeg or one HyperFrames composition.
+Then pick the craft skills: story and QA `skills/storycraft/SKILL.md`; engine `skills/hyperframes/SKILL.md` (up to 60 s) or `skills/remotion-create/SKILL.md` (over 60 s); media `skills/media-use/SKILL.md`; sound `skills/sound-effects/SKILL.md`; motion `skills/motion-doctrine/SKILL.md`; ready visuals `skills/hyperframes-registry/SKILL.md`; AI shots `skills/ai-video-director/SKILL.md`. If a combined video has several parts (for example a footage reel with a map segment), build each part with its own playbook, then join them (`workflow/JOINING.md`).
 
 ## 3. Write a one-page plan and wait for OK
 - Logline (one sentence) and the one striking image.
 - Structure: a beat table with seconds that sums to the exact length (storycraft's 15/30/60/90 s timings are a guide, not a fixed scene list).
-- Engine: HyperFrames, Remotion, ffmpeg-only, or AI generation, and why.
+- The tool for each shot and why (`PLAN.md`, see `workflow/ROUTER.md`), and what joins them.
 - Assets: what exists, what must be made or fetched, what the user must still send.
 - Sound plan: voice/music/SFX/silence.
 - Risks and anything unverified or paid (credits, API cost).
