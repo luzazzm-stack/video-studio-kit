@@ -11,7 +11,7 @@
     {"repo": "https://github.com/greensock/gsap-skills", "licence": "MIT", "folders": {"gsap": "skills"}},
     {"repo": "https://github.com/kajisho5/ffmpeg-skill", "licence": "MIT", "folders": {"ffmpeg-skill": "skills/ffmpeg-skill"}},
     {"repo": "https://github.com/smixs/visual-skills", "licence": "CC-BY-4.0, credit: Serge Shima", "folders": {"ai-video-director": "video"}},
-    {"repo": "https://github.com/Barty-Bart/motion-graphics", "licence": "MIT; sounds CC0", "folders": {"sound-effects": "skills/sound-effects"}},
+    {"repo": "https://github.com/Barty-Bart/motion-graphics", "licence": "MIT; bundled sounds CC0, a few loaded from Mixkit (Mixkit licence)", "folders": {"sound-effects": "skills/sound-effects"}},
     {"repo": "https://github.com/browser-use/video-use", "licence": "MIT", "folders": {"video-use": "."}, "only": ["SKILL.md", "helpers", "pyproject.toml"]},
     {"repo": "https://github.com/sanskarprajapati/claude-2D-animation", "licence": "MIT", "folders": {"2d-animation": "skills/2d-animation"}},
     {"repo": "https://github.com/alchaincyf/huashu-motion", "licence": "MIT", "folders": {"huashu-motion": "skills/huashu-motion"}},

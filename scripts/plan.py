@@ -1,6 +1,6 @@
 # The plan of a film: which tool makes which shot, and which guide was opened for it.
 #   plan.py new P                 writes P/PLAN.md to fill in (never overwrites) and remembers it as the current job
-#   plan.py check P               PASS or FAIL: every shot has a tool, a reason, a second choice, a real guide and a join
+#   plan.py check P               PASS or FAIL: the script check is answered, and every shot has a tool, a reason, a second choice, a real guide and a join
 #   plan.py remind                one line that points to the current plan (for a new chat, or after the chat was summarised)
 #   plan.py done                  forget the current job
 # P = project folder. Only Python, nothing to install. Exit code: 0 pass, 1 fail, 2 wrong use.
@@ -11,6 +11,7 @@ KIT = Path(__file__).resolve().parent.parent
 HOME = Path.home() / ".video-studio-kit"
 NOW = HOME / "current-plan.txt"
 COLS = ["#", "time", "what we see", "tool", "why this tool", "second choice", "guide", "taken from the guide", "layers", "join to the next shot", "state"]
+SCRIPT = {"swap test": 20, "first line": 20, "why send it": 20, "facts from": 3}   # name -> shortest honest answer
 LOOK = ["light", "camera", "colour", "texture", "movement"]
 NEW = """# Plan: <name of the film>
 
@@ -20,6 +21,12 @@ NEW = """# Plan: <name of the film>
 - Length, size, frames per second:
 - The user said (word for word, newest last):
 - Never do in this film:
+
+## Script check (rules: `workflow/REVIEW.md` section 1; a video without a script still has a first picture and a reason to share it)
+- Swap test (with another subject in the first line it breaks, because):
+- First line (words or picture of the first 3 s, and why only this film can say it):
+- Why send it (who would send it to whom):
+- Facts from (source, or "no facts"):
 
 ## Look (the same for every tool, see `workflow/JOINING.md`)
 - Light:
@@ -71,7 +78,7 @@ def empty(x): return not x or re.fullmatch(r"[-–—.?<>\s]*|todo|tbd", x.lower
 
 
 def field(t, name):
-    m = re.search(rf"(?im)^-?[ \t]*{re.escape(name)}[ \t]*:[ \t]*(.*)$", t)
+    m = re.search(rf"(?im)^-?[ \t]*{re.escape(name)}[ \t]*(?:\([^\n]*?\))?[ \t]*:[ \t]*(.*)$", t)
     return m.group(1).strip() if m else ""
 
 
@@ -105,6 +112,9 @@ def check(f):
     if len(used) > 1:
         for k in LOOK:
             if empty(field(t, k)): bad.append(f"several tools, but the look has no \"{k.capitalize()}\" (JOINING.md section 1)")
+    for k, n in SCRIPT.items():
+        v = field(t, k)
+        if empty(v) or len(v) < n: bad.append(f"script check: \"{k.capitalize()}\" has no real answer (REVIEW.md section 1)")
     note.append("tools: " + ", ".join(f"{k} ({len(v)})" for k, v in sorted(used.items(), key=lambda x: -len(x[1]))))
     return bad, note
 

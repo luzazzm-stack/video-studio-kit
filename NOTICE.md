@@ -12,7 +12,7 @@ Nothing from other people is bundled here.
 | gsap | github.com/greensock/gsap-skills | MIT |
 | ffmpeg-skill | github.com/kajisho5/ffmpeg-skill | MIT |
 | ai-video-director | github.com/smixs/visual-skills (Serge Shima) | CC-BY-4.0, credit needed |
-| sound-effects | github.com/Barty-Bart/motion-graphics (method credited to Vox, @Voxyz_ai) | MIT, sounds CC0 |
+| sound-effects | github.com/Barty-Bart/motion-graphics (method credited to Vox, @Voxyz_ai) | MIT. Its bundled sounds are CC0; a few (typing) are loaded from Mixkit when used, under the Mixkit licence |
 | video-use | github.com/browser-use/video-use | MIT. After the download `setup/skills.py` adds a note and two Windows path fixes |
 | 2d-animation | github.com/sanskarprajapati/claude-2D-animation | MIT |
 | huashu-motion | github.com/alchaincyf/huashu-motion | MIT |

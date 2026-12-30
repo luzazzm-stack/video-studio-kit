@@ -124,7 +124,7 @@ python scripts/gen_video.py --ways
 | Way | Models | Cost |
 |---|---|---|
 | **Installed on your computer** | anything ComfyUI runs. Ready to use: Wan 2.2, LTX, HunyuanVideo 1.5, MiniMax H3. Your own workflow file works too | free, private |
-| **Hosted, by API** | about 35 with one OpenRouter key (Veo, Seedance, Wan, Hailuo, Runway, Grok, FLUX Video...), Google Veo with a Gemini key, all of fal.ai (also Kling) | paid per clip |
+| **Hosted, by API** | about 35 with one OpenRouter key (Veo, Seedance, Wan, Hailuo, Runway, Grok, FLUX Video...), Google's Gemini Omni with a Gemini key, all of fal.ai (also Kling) | paid per clip |
 | **Websites, in your browser** | Google Flow, Kling, Hailuo and others with free daily credits. You log in, the agent does the rest | free credits |
 
 ```
@@ -168,9 +168,11 @@ Tools: [earshot](https://github.com/Leonxlnx/earshot) (the agent hears the video
 - **16 playbooks** ([workflow/types](workflow/types)): for each kind of video, what to ask, the steps, the quality bar and what never to do.
 - **One pipeline** ([workflow/WORKFLOW.md](workflow/WORKFLOW.md)): idea, script, voice, music, build, stills, test, render, check, delivery. The same for every kind.
 - **storycraft** ([skills/storycraft](skills/storycraft/SKILL.md)): our own playbook for story, shots, editing and AI video, with a 40-point check and its sources.
+- **A check that can say no** ([scripts/qa.py](scripts/qa.py), [workflow/REVIEW.md](workflow/REVIEW.md)): it measures faults in the finished film, and a fresh reviewer who knows nothing judges the rest.
+- **People and faces** ([workflow/types/people.md](workflow/types/people.md)): eyes, blinks, fear, hands, balance.
 - **Craft rules** ([workflow/CRAFT.md](workflow/CRAFT.md)): cutting, sound, framing and filming.
 - **One job, one tool** ([workflow/TOOLS.md](workflow/TOOLS.md)): what we use for what, what we tried and left out, and why.
-- **25 scripts** ([scripts](scripts)): every AI video model in one command, voices, a free offline transcript, beat grid, sound mix, website capture, quality check and more.
+- **29 scripts** ([scripts](scripts)): every AI video model in one command, voices, a free offline transcript, beat grid, sound mix, website capture, quality check and more.
 - **Setup** for Windows, macOS and Linux with a health check, and small fixes so the borrowed tools also run on Windows.
 
 ## How a job runs

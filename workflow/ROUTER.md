@@ -29,6 +29,7 @@ Something that changes the result is missing: ask it, 3 questions at most. Every
 | Graphics, text, charts, logos in motion | HyperFrames / Remotion; look in `hyperframes-registry` before drawing it yourself | `types/explainer.md`, `skills/motion-doctrine` |
 | An app, a website or a phone screen in use | the real screens (`scripts/site_shots.js`) moved in HyperFrames; the phone or laptop around it can be 3D | `types/ui-promo.md`, `skills/hyperframes-registry` |
 | Real 3D objects, products, rooms, camera moves | Blender | `types/3d.md` |
+| A person or creature that looks, feels, reaches, walks | the tool of its row, plus the acting rules | `types/people.md` |
 | Simple or stylised 3D that must react to data | three.js inside HyperFrames | `types/3d.md` |
 | Cartoon, anime, storytime character, stick figure | 2d-animation | `types/cartoon-2d.md` |
 | Paper cut-out, flat 2D worlds, line drawing | SVG in HyperFrames | `types/cartoon-2d.md` |
@@ -82,11 +83,14 @@ The kit is not something to read once. Open the right guide again:
 |---|---|
 | the cut is hard, it jumps, something appears or disappears like magic | `workflow/JOINING.md`, then `skills/cut-the-curve`, `skills/seam-craft` |
 | boring, too long, too fast, I don't understand it, people will skip | `skills/storycraft` (sections a, b, g), then the energy curve in `WORKFLOW.md` step 4 |
+| the hook is weak, the script is generic | `REVIEW.md` section 1 (swap test), then `skills/storycraft` section b |
 | generic, looks like AI, looks cheap | `ROUTER.md` section 2 (is it the right tool?), then golden rule 0 in `SKILL.md` |
 | the screen or phone animation is weak | `types/ui-promo.md`, `skills/hyperframes-registry`, `skills/motion-doctrine` |
 | it is a still picture, stretched, nothing moves | change the shot's tool: real motion from AI video, Blender or footage |
 | it does not look like the picture I approved | the approved still next to the new frame (`scripts/sheet.py compare`), fix the biggest difference first |
-| moves like a puppet, joints look wrong, floats, wrong physics | `types/3d.md` or `types/cartoon-2d.md`; if it fails twice, the second choice |
+| the face or eyes look wrong, no feeling in it | `types/people.md`, one still first |
+| "did you even look at it yourself?" | `REVIEW.md` section 2, a new fresh reviewer |
+| moves like a puppet, joints look wrong, floats, wrong physics | `types/people.md`, `types/3d.md` or `types/cartoon-2d.md`; if it fails twice, the second choice |
 | lips do not match, the voice is noisy, the sound is wrong | `workflow/CRAFT.md` (sound), `scripts/words.py`, `earshot critique` |
 
 The same complaint a second time means the method is wrong, not the setting: say so, and offer the second choice.

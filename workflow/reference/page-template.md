@@ -3,7 +3,7 @@
 The renderer loads the page, waits for `window.ready`, then for every frame calls `await renderFrame(t)` and screenshots it. Rules:
 - **Pure function of t.** No `Date.now()`, no CSS transitions or animations, no `requestAnimationFrame` loops. Random values must be seeded.
 - **Footage = JPG frame sequences.** Swap an `<img>` src per frame and await `decode()`. Never use `<video>`.
-- **Stage size = output size** (1080x1920 for Reels). Keep text out of the top ~180 px and bottom ~260 px (platform UI).
+- **Stage size = output size** (1080x1920 for Reels). `render.py` takes the size from the fixed width and height of the body, or `--size 1920x1080`. Keep text out of the top ~180 px and bottom ~260 px (platform UI).
 - `window.mbN(t)` returns the number of motion-blur sub-frames: 1 normally, 16 during fast moves (whips, zoom-throughs, big flies).
 
 ```html
@@ -37,4 +37,4 @@ Craft checklist (from an approved ad and its references):
 - **Type:** huge, tight tracking (−0.05em), an accent colour on the key word, word-by-word blur-in or masked slide-up.
 - **Depth and material:** dark glass panels (blur, 1 px light border, soft wide shadow), a slow aurora/blob background, film grain, a vignette.
 - **Signature moves:** typed prompt → tap → burst into footage on the drop; a 3D-tilted card fan; a flying tile wall; a phone mockup; a logo over a blurred wall.
-- **Secondary motion** on every hold (drift, float, parallax), so nothing is still for more than about 0.5 s.
+- **Secondary motion** on every hold (drift, float, parallax), so graphics are not still for more than about 0.5 s. (A held face may be: `types/people.md`.)

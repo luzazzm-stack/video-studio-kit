@@ -27,7 +27,7 @@ Run `python KIT/setup/doctor.py` (Windows may need `py -3.12`). If anything REQU
 
 The installer is idempotent. It installs Node 22, ffmpeg, Python 3.12, uv, Git and Chrome; edge-tts (voice); the Kokoro voice model (~340 MB); playwright-core (site screenshots); Python audio/ML deps; the listening and watching tools (`earshot`, `crv`); the newest version of every skill in `setup/sources.json` (HyperFrames, Remotion, GSAP and others, each from its own repo); and HyperFrames, with telemetry off. Blender only on request (`python KIT/setup/tools.py --blender`). It also links this kit and every skill into BOTH `~/.claude/skills` (Claude Code) and `~/.config/opencode/skills` (opencode), never overwriting a skill that is already there. Tell the user in one line what was installed. Never install anything else without asking.
 
-API keys are optional (OpenRouter and fal video models, Gemini review/images/Veo, NVIDIA FLUX). They are one-line files in `~/.video-studio-kit/keys/` (openrouter.txt, fal.txt, gemini.txt, nvidia.txt). Never print them and never put them in this kit.
+API keys are optional (OpenRouter and fal video models, Gemini review/images/video, NVIDIA FLUX). They are one-line files in `~/.video-studio-kit/keys/` (openrouter.txt, fal.txt, gemini.txt, nvidia.txt). Never print them and never put them in this kit.
 
 ## 1. Ask the video type first (every job starts here)
 
@@ -70,6 +70,7 @@ Menu (use these exact labels):
 | A cartoon, anime, stick figure, paper or line-drawing film | `workflow/types/cartoon-2d.md` |
 | Abstract pictures, a loop, a background, a visualizer | `workflow/types/abstract.md` |
 | A screen recording, tutorial or how-to | `workflow/types/screen-demo.md` |
+| Any shot with a person or creature that acts (add it to the playbook above) | `workflow/types/people.md` |
 | Anything else, a new idea, or no type fits | `workflow/types/custom.md` (ask 4–6 questions, map to the nearest playbooks, one-page plan, then run the pipeline) |
 
 **Combine rule:** most films mix. Open the playbook or guide of every tool in `PLAN.md`, build each shot by its own rules, and join them with `workflow/JOINING.md`. Where two playbooks disagree, the user's words win, then the stricter quality rule. After an approved custom video, offer once to save the method as a new `workflow/types/<name>.md` plus a row in this table.
@@ -86,8 +87,9 @@ Menu (use these exact labels):
 7. **Fill the frame or use space on purpose:** no accidental empty areas; negative space only when it carries meaning.
 8. **Advertise what was asked:** a website promo sells the website's features, not the products on it; do not swap the agreed concept for another format.
 9. **Music and voice are the user's choice:** offer 3 tracks as previews, or none; a man's voice when asked for one; check pronunciation (spell URLs out). Silent videos are fine.
-10. **Spend only with a yes:** paid APIs and credits (Veo, image/video generators) need the cost stated and an OK first.
+10. **Spend only with a yes:** paid APIs and credits (image and video generators, the strong Gemini model) need the cost stated and an OK first. Our scripts show the price and stop without `--pay-ok <most dollars>`; never add that flag, or `--price-unknown-ok`, by yourself. A paid clip that was interrupted: `gen_video.py out.mp4 --resume`, never a second start.
 11. **Render where the user said, one render at a time on a weak laptop, never unasked.** Report honestly, watch long renders yourself (background job + notify), never "tell me when". Open results on the user's screen.
+12. **The maker does not judge the own work.** Before anything is shown as finished: `qa.py` without FAIL, and a fresh reviewer that knows nothing (`workflow/REVIEW.md`). "Not measured" is not "good".
 
 ## 4. Workflow at a glance (details: `workflow/WORKFLOW.md`; steps marked optional depend on the type)
 
@@ -95,7 +97,7 @@ Menu (use these exact labels):
 |---|---|---|
 | 1 Choose + intake | what is the film about, or the type menu; then the playbook's questions | `workflow/types/*.md` |
 | 2 Research / assets | facts, look, screens, footage inventory, references as frame sheets | `site_shots.js`, `site_style.js`, `sheet.py video` |
-| 3 Script / shot list | energy curve (hook ≤3 s, burst, hero on the drop), beat table with timings, user OK; 3 directions as key frames when the look is open | `skills/storycraft`, `skills/huashu-motion/references/rhythm.md`, `om still` |
+| 3 Script / shot list | energy curve (hook ≤3 s, burst, hero on the drop), beat table with timings, script check (`workflow/REVIEW.md`), user OK; 3 directions as key frames when the look is open | `skills/storycraft`, `skills/huashu-motion/references/rhythm.md`, `om still` |
 | 3b A tool for each shot | `PLAN.md`: tool, reason, second choice, guide, layers, join. Must say PASS before building | `workflow/ROUTER.md`, `workflow/JOINING.md`, `scripts/plan.py` |
 | 4 Voice (optional) | saved voices (`tts_voice.py`), else edge-tts (male: en-GB-RyanNeural) or Kokoro (female: af_heart); word timings + onsets | `tts_edge.py`, `tts_kokoro.py`, `words.py` |
 | 5 Music + sound (optional) | 3 candidates, cut on the track's own bars and ending, previews, SFX; optional composed original | `music_candidates.py`, `beatgrid.py`, `om beats --bars`, `mix.py`, `sfxmix.py`, `om sound` |
@@ -103,7 +105,7 @@ Menu (use these exact labels):
 | 7 Stills / storyboard | `npx hyperframes snapshot --at …`; sheet + side-by-side with the reference; user OK | `sheet.py stills/compare` |
 | 8 Test | 5–7 s with real sound (all music previews joined) | `hyperframes render`, ffmpeg concat |
 | 9 Full render | only on the user's go (about 16 min per 30 s on a weak laptop) | `hyperframes render --quality standard` |
-| 10 QA | `earshot timeline` + `critique` on the finished file (the ears), frame sheet, −14 LUFS, peak −1.5 dBFS, no blank or cut-off frames, no single-frame pops or dead stretches | `qa.py`, `sheet.py video`, `om qa --sheet 4` |
+| 10 QA | strict check (can say no), a fresh reviewer (`workflow/REVIEW.md`), `earshot timeline` + `critique` on the finished file (the ears), frame sheet, −14 LUFS, peak −1.5 dBFS, no FAIL left, dead stretches fixed | `qa.py`, `sheet.py video`, `om qa --sheet 4` |
 | 11 Deliver (+ optional cover, caption SEO, post) | files, summary; cover + phone posting for social | `workflow/SOCIAL-POSTING.md`, `scripts/phone/*` |
 
 ## 5. Skills: open the one the step needs
@@ -116,7 +118,7 @@ Menu (use these exact labels):
 - Also downloaded, used only when the prompt fits (when and limits: "Alternatives" in `workflow/TOOLS.md`): `cinetic-studio` (launch films, kinetic type), `directing-stickman-videos` (stick figure and whiteboard films), `claude-animation` (storybook drawn in code), `mesh-avatar-studio` (one drawing as an avatar), `capcut-edit` (existing CapCut projects), `voicestudio` (dubbing app). ChatCut and paperanimator.com need an account: ask the user first
 - `storycraft` (story structure, silent storytelling, editing and music rules, AI-video production, 40-rule QA), `ai-video-director` (prompts for AI video generators), `slideshow` (a live presenter deck, not a rendered video)
 - `huashu-motion` (MIT, CLI `om`): click-the-frame editor, measured rhythm rules (`references/rhythm.md`), director method, music fitting on bars, composed music, motion QA (start with `om new`, which is blank; do not use its ready-made templates); setup notes at the end of `workflow/WORKFLOW.md`
-- `video-shotcraft`: 150 shot recipe cards (`references/shots/<category>/`) to borrow moves from; its Remotion pipeline is 16:9 only
+- `video-shotcraft`: 124 shot recipe cards (`references/shots/<category>/`) to borrow moves from; its Remotion pipeline is 16:9 only
 - `remotion-best-practices`, `remotion-create`, `remotion-markup`, `remotion-captions`, `remotion-render` (use Remotion for videos over 60 s)
 
 ## 6. Our scripts (`KIT/scripts`, run Python ones with `uv run -q --with … python`)
@@ -132,10 +134,11 @@ Menu (use these exact labels):
 | `music_candidates.py` / `beatgrid.py` | list + download Mixkit tracks, tempo/best window/drops for any track |
 | `mix.py` (+ `sfxmix.py`) | music ducked under the VO + SFX cues → final −14 LUFS mix |
 | `sheet.py` | stills grid, stills-vs-reference comparison, video frame sheets |
-| `qa.py` | render QA (blank frames, loudness, contact sheet) |
+| `qa.py` | strict check of the finished film: PASS / FAIL / LOOK / NOT MEASURED, spoken words against the script, frame sheet |
+| `pose_check.py` | runs in Blender: joints bent too far, sliding feet, lost balance |
 | `plan.py` | `new`: makes the job's `PLAN.md`; `check`: PASS only when every shot has a tool, a reason, a second choice, an opened guide and a join; `remind`: points back to the plan |
 | `phone/phone.py`, `phone/type_text.py`, `phone/suggest.py` | ADB: find/connect the phone, push media to the gallery, type captions, read app search suggestions |
-| `breakdown.py`, `review.py`, `gen_image.py`, `nv_image.py`, `cutout.py`, `render.py` | Gemini shot breakdown and critique, AI images, background removal, legacy frame renderer with adaptive motion blur |
+| `breakdown.py`, `review.py`, `gen_image.py`, `nv_image.py`, `cutout.py`, `render.py` | Gemini shot breakdown and critique (free key first, paid only with `--pay-ok`), AI images (`gen_image.py` is paid), background removal, legacy frame renderer with adaptive motion blur |
 
 ## 7. Starting a new video
 

@@ -17,8 +17,10 @@ One script drives every model that has a connection: `scripts/gen_video.py`. Alw
 ## 2. Hosted, by API (paid)
 - **OpenRouter: one key, about 35 models** (Veo, Seedance, Wan, Hailuo, Runway, Grok, FLUX Video and more): `--models` lists them with the price of one clip, sizes, sound, and first/last picture.
   `gen_video.py out.mp4 "prompt" --via openrouter --model google/veo-3.1-lite --seconds 4 [--image first.jpg --last last.jpg]`
-- **Gemini key:** `--via gemini` (Veo). **fal key:** `--via fal --model fal-ai/...` (also Kling), extra fields with `--input '{...}'`.
-- Without `--pay-ok <dollars>` the script only shows the price and stops. Add it after the user's yes. Models that charge by tokens show no price: look it up on the model's page first.
+- **Gemini key:** `--via gemini` (Gemini Omni Flash, 3-15 s, first and last picture up to 10 s, always with sound; it likes to cut, so write "one continuous shot, no scene cuts" into the prompt). Veo is no longer there: use OpenRouter or fal for it. **fal key:** `--via fal --model fal-ai/...` (also Kling); the script reads the model's own option names, extra fields with `--input '{...}'`.
+- Without `--pay-ok <dollars>` the script only shows the price and stops. Add it after the user's yes. Models that charge by tokens show no price: look it up on the model's page first, tell the user, and only then add `--price-unknown-ok` too.
+- An option the model cannot do stops the script **before** paying. Internet dropped or window closed after the start: `gen_video.py out.mp4 --resume` fetches the clip that is already paid. Never start it a second time.
+- Not tested with real money after the rewrite of 30 Dec 2026 (tested against a copy of the three services): make the first clip a cheap one.
 - Test ONE shot and show it before a batch.
 - Prompts: camera move, lens, light, motion; one action per clip; 4-8 s.
 
